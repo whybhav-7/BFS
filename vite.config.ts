@@ -1,12 +1,13 @@
 import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
-import fs from 'fs';
-import path from 'path';
+import fs from 'node:fs';
+import path from 'node:path';
 import {defineConfig} from 'vite';
 
 export default defineConfig(() => {
-  const frontendDir = path.resolve(__dirname, 'frontend');
-  const distDir = path.resolve(__dirname, 'dist');
+  const rootDir = import.meta.dirname;
+  const frontendDir = path.resolve(rootDir, 'frontend');
+  const distDir = path.resolve(rootDir, 'dist');
 
   return {
     root: frontendDir,
@@ -35,6 +36,25 @@ export default defineConfig(() => {
     build: {
       outDir: distDir,
       emptyOutDir: true,
+      chunkSizeWarningLimit: 750,
+      rolldownOptions: {
+        output: {
+          codeSplitting: {
+            groups: [
+              {
+                name: 'three-vendor',
+                test: /[\\/]node_modules[\\/]three[\\/]/,
+                priority: 20,
+              },
+              {
+                name: 'react-vendor',
+                test: /[\\/]node_modules[\\/](react|react-dom|lucide-react)[\\/]/,
+                priority: 10,
+              },
+            ],
+          },
+        },
+      },
     },
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.
