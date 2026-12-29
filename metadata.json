@@ -1,0 +1,6 @@
+{
+  "name": "BFS 3D Traversal Model",
+  "description": "Interactive 3D scientific apparatus demonstrating Breadth-First Search (BFS) graph traversal with live visit ordering, physical FIFO queue rail, concentric depth levels, and labeled topic elements.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
